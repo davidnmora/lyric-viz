@@ -6,10 +6,15 @@ A 2023 prototype, not maintained: one point per lyric line of every Top 10 hit t
 
 ## Related repos
 
-| Repo | Relation |
+| Repo | Role |
 |---|---|
-| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | **Upstream.** The lyric lines, embeddings and labels it shows (deepscatter tiles from `convert-data-to-deepscatter-format.sh`). |
-| [pop-lyrics](https://github.com/davidnmora/pop-lyrics) | **Upstream, planned.** The current lyrics corpus (Top 20, through 2026), joined on `song_id`, if this is revived. |
+| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists (images planned). Writes each consumer's input files. |
+| [pop-music-social-network](https://github.com/davidnmora/pop-music-social-network) | Consumer. Collaboration graph and site; reads its committed `data/input/`. |
+| [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
+| [hot100](https://github.com/davidnmora/hot100) | Archived. Old home of the weekly chart; now `charts/` in the data repo. Kept for the Pudding piece's links. |
+| [pop-lyrics](https://github.com/davidnmora/pop-lyrics) | Archived (private). Old home of the lyrics; now `lyrics/`. |
+| [love-song-labels](https://github.com/davidnmora/love-song-labels) | Archived (private). Old home of the labels; now `labels/`. |
+| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | Archived (private). Source of this app's lyric lines, embeddings and labels. |
 
 Powered by the oh-so-powerful [deepscatter.js library](https://github.com/nomic-ai/deepscatter) in combination with DudckDB for fast text search.
 
