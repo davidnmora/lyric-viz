@@ -9,7 +9,7 @@ import {
   X_TEXT_EMBEDDING,
   Y_TEXT_EMBEDDING,
   SONG_TYPE_FIELD,
-} from "./data-specefic-metadata";
+} from "./data-specific-metadata";
 
 const mapLocations = {
   overview: { x: [0, 100], y: [0, 100] },

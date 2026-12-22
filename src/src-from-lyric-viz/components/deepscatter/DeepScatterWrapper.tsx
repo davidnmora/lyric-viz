@@ -9,7 +9,7 @@ import React, {
 import ScatterPlot from "./deepscatter-dist-for-ease-of-access-and-edit.js";
 import useDuckDB from "../../duckdb/useDuckDB";
 import { filterByTextSearchTerm } from "./deepscatter-and-duckdb-helpers";
-import { DataPoint } from "src-from-lyric-viz/the-only-files-that-need-dataset-specific-editing/data-specefic-metadata.js";
+import { DataPoint } from "src-from-lyric-viz/the-only-files-that-need-dataset-specific-editing/data-specific-metadata.js";
 
 export type Labels = {
   features: Object;
@@ -67,7 +67,7 @@ export const retrieveRangeForAnEncodedAestheticProperty = ({
   return plot?._renderer?.aes?.dim(field).current.scale.range() || [];
 };
 
-export const generateCatagoricalFilter = ({
+export const generateCategoricalFilter = ({
   field,
   selectedValues,
 }: {
@@ -109,7 +109,7 @@ const DeepScatterWrapper = ({
   labels: Labels;
   children: any;
 }) => {
-  const [initialLoadComplete, setInitiaLoadComplete] = useState<boolean>(false);
+  const [initialLoadComplete, setInitialLoadComplete] = useState<boolean>(false);
   const [interactionState, setInteractionState] = useState<InteractionState>({
     searchtext: "",
   });
@@ -136,11 +136,9 @@ const DeepScatterWrapper = ({
 
       plotRef.current = _plot;
       // @ts-ignore
-      window.plot = _plot; // for debuggin
-      console.log("created scatter...");
+      window.plot = _plot; // for debugging
       plotRef.current.plotAPI(prefs).finally(() => {
-        console.log("... initial prefs set");
-        setInitiaLoadComplete(true);
+        setInitialLoadComplete(true);
         if (onClickDataPoint)
           _plot.click_function = (dataPoint: DataPoint) => {
             onClickDataPoint(dataPoint);

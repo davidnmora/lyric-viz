@@ -1,7 +1,7 @@
 export const CONTINUOUS_FIELD = "chart_debut_date_normalized_0_to_1";
-export const CATAGORICAL_FIELD = "generic_genre";
+export const CATEGORICAL_FIELD = "generic_genre";
 export const TEXT_SEARCH_FIELD = "lyric_line";
-export const CATAGORICAL_ENCODING = "color";
+export const CATEGORICAL_ENCODING = "color";
 export const GENRE_POSITION_BAND_FIELD = "genre_position_band";
 export const LYRIC_CLICHE_COUNT_INTEGER_FIELD = "near_neighbors_count";
 export const SONG_TYPE_FIELD = "gpt3_song_is_love_or_sex_or_no";
@@ -14,7 +14,7 @@ export const CONTINUOUS_UPPER_BOUND = 100;
 export const TILES_FOLDER_NAME = "deepscatter-tiles";
 
 export const deepscatterInitialPrefs = {
-  // N0TE: served, not from "/", but from "/lyric-viz/" on gh-pages, hence the window.location.href
+  // NOTE: served, not from "/", but from "/lyric-viz/" on gh-pages, hence the window.location.href
   source_url: `${window.location.href}${TILES_FOLDER_NAME}`, // tiles live in /public in react app
   // source_url: `https://davidnmora.github.io/lyric-viz/deepscatter-tiles`,
   max_points: 500000, // a full cap.
@@ -31,8 +31,8 @@ export const deepscatterInitialPrefs = {
     y: {
       field: Y_TEXT_EMBEDDING,
     },
-    [CATAGORICAL_ENCODING]: {
-      field: CATAGORICAL_FIELD,
+    [CATEGORICAL_ENCODING]: {
+      field: CATEGORICAL_FIELD,
       domain: [-2047, 2047],
       range: "set1", // for context, this is a D3 color set
     },
@@ -49,7 +49,7 @@ export type DataPoint = {
   song: string;
   performer: string;
   generic_genre: string;
-  chart_debut: string; // I think? maybe it's been cast when the parquet file is read?
+  chart_debut: string;
   gender: "m" | "f" | "x";
   gpt3_song_is_love_or_sex_or_no: "love" | "sex" | "no";
 };

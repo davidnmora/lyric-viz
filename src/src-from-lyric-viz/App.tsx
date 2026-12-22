@@ -2,19 +2,19 @@ import React, { useRef } from "react";
 import "./index.css";
 import Controls from "./components/controls/Controls";
 import {
-  CATAGORICAL_ENCODING,
-  CATAGORICAL_FIELD,
+  CATEGORICAL_ENCODING,
+  CATEGORICAL_FIELD,
   CONTINUOUS_FIELD,
   CONTINUOUS_LOWER_BOUND,
   CONTINUOUS_UPPER_BOUND,
   deepscatterInitialPrefs,
   onClickDataPoint,
   tooltipHTML,
-} from "./the-only-files-that-need-dataset-specific-editing/data-specefic-metadata";
+} from "./the-only-files-that-need-dataset-specific-editing/data-specific-metadata";
 // @ts-ignore
 import ScatterPlot from "./components/deepscatter/deepscatter-dist-for-ease-of-access-and-edit.js";
 import DeepScatterWrapper, {
-  generateCatagoricalFilter,
+  generateCategoricalFilter,
   generateRangeFilterObject,
 } from "./components/deepscatter/DeepScatterWrapper";
 import Scrollytelling from "./scrollytelling/Scrollytelling";
@@ -59,7 +59,7 @@ function App() {
     upperBound: CONTINUOUS_UPPER_BOUND,
   };
 
-  const updateCatagoricalFilter = ({
+  const updateCategoricalFilter = ({
     field,
     selectedValues,
   }: {
@@ -68,7 +68,7 @@ function App() {
   }) => {
     plotRef?.current?.plotAPI({
       encoding: {
-        filter2: generateCatagoricalFilter({
+        filter2: generateCategoricalFilter({
           field,
           selectedValues,
         }),
@@ -88,9 +88,9 @@ function App() {
         >
           <Controls
             rangeSliderProps={rangeSliderProps}
-            catagoricalField={CATAGORICAL_FIELD}
-            catagoricalEncoding={CATAGORICAL_ENCODING}
-            updateCatagoricalFilter={updateCatagoricalFilter}
+            categoricalField={CATEGORICAL_FIELD}
+            categoricalEncoding={CATEGORICAL_ENCODING}
+            updateCategoricalFilter={updateCategoricalFilter}
           />
           <Scrollytelling updatePlotOnStepChange={updatePlotOnStepChange} />
         </DeepScatterWrapper>

@@ -1,8 +1,8 @@
 import * as duckdb from "@duckdb/duckdb-wasm";
 import * as rd from "@duckdb/react-duckdb";
-import { TEXT_SEARCH_FIELD } from "../../the-only-files-that-need-dataset-specific-editing/data-specefic-metadata";
+import { TEXT_SEARCH_FIELD } from "../../the-only-files-that-need-dataset-specific-editing/data-specific-metadata";
 
-// This works I think only for double single-quotes? ie SQL doesn't like double double-quotes
+// Escapes quotes for embedding text in a SQL string literal.
 export const formatTextForSQL = (str: string) =>
   str.replace(/\"/g, '""').replace(/\'/g, "''");
 
@@ -39,7 +39,7 @@ const create_duckdb_copy = async (
   await connection.query(`DROP TABLE IF EXISTS "${name}"`);
   await connection.insertArrowFromIPCStream(ipc, {
     name,
-    schema: "main", // Not sure what this is.
+    schema: "main",
   });
 
   return key;
@@ -109,7 +109,6 @@ export const filterByTextSearchTerm = (
   db: rd.Resolvable<duckdb.AsyncDuckDB, duckdb.InstantiationProgress, string>,
   connection: duckdb.AsyncDuckDBConnection
 ) => {
-  console.log("Running update from text search:", searchterm);
   if (searchterm !== "") {
     addTextSearchAsyncTransformationToPlot(
       scatterplot,

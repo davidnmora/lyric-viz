@@ -10,28 +10,28 @@ import {
 } from "../deepscatter/DeepScatterWrapper";
 
 const MultiSelectDropdown = ({
-  catagoricalEncoding,
-  updateCatagoricalFilter,
+  categoricalEncoding,
+  updateCategoricalFilter,
   field,
 }: {
-  catagoricalEncoding: string;
-  updateCatagoricalFilter: Function;
+  categoricalEncoding: string;
+  updateCategoricalFilter: Function;
   field: string;
 }) => {
   const [selectedValues, setSelectedValues] = useState([]);
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const { plotRef } = useContext(DeepScatterContext);
-  const catagoricalOptions = retrieveDomainForAnEncodedAestheticProperty({
-    field: catagoricalEncoding,
+  const categoricalOptions = retrieveDomainForAnEncodedAestheticProperty({
+    field: categoricalEncoding,
     plot: plotRef.current,
   });
 
   const colorRange = retrieveRangeForAnEncodedAestheticProperty({
-    field: catagoricalEncoding,
+    field: categoricalEncoding,
     plot: plotRef.current,
   });
 
-  const options = catagoricalOptions.map((id: any, index) => ({
+  const options = categoricalOptions.map((id: any, index) => ({
     label: (
       <div style={{ color: colorRange[index % colorRange.length] }}>{id}</div>
     ),
@@ -51,7 +51,7 @@ const MultiSelectDropdown = ({
         // @ts-ignore
         onChange={(newlySelectedValues: Array<never>) => {
           setSelectedValues(newlySelectedValues);
-          updateCatagoricalFilter({
+          updateCategoricalFilter({
             field,
             selectedValues: newlySelectedValues.map(({ value }) => value),
           });
@@ -142,14 +142,14 @@ export const CopyBoundingBox = ({ plotRef }: { plotRef: any }) => (
 
 const Controls = ({
   rangeSliderProps,
-  catagoricalField,
-  catagoricalEncoding,
-  updateCatagoricalFilter,
+  categoricalField,
+  categoricalEncoding,
+  updateCategoricalFilter,
 }: {
   rangeSliderProps: RangeSliderPropsType;
-  catagoricalField: string;
-  catagoricalEncoding: string;
-  updateCatagoricalFilter: Function;
+  categoricalField: string;
+  categoricalEncoding: string;
+  updateCategoricalFilter: Function;
 }) => {
   const { initialLoadComplete, plotRef } = useContext(DeepScatterContext);
   if (!initialLoadComplete) return null;
@@ -167,9 +167,9 @@ const Controls = ({
       <MultiRangeSliderComp {...rangeSliderProps} />
       <TextSearch plotRef={plotRef} />
       <MultiSelectDropdown
-        field={catagoricalField}
-        catagoricalEncoding={catagoricalEncoding}
-        updateCatagoricalFilter={updateCatagoricalFilter}
+        field={categoricalField}
+        categoricalEncoding={categoricalEncoding}
+        updateCategoricalFilter={updateCategoricalFilter}
       />
     </div>
   );

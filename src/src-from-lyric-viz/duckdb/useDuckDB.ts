@@ -14,12 +14,10 @@ export default ({ context }: { context?: string }) => {
   >(undefined);
 
   React.useEffect(() => {
-    console.log(`${context} useEffect db.status`, db.status);
     if (
       db.status === rd.ResolvableStatus.NONE ||
       db.status === rd.ResolvableStatus.COMPLETED
     ) {
-      console.log(context);
       resolveDB()
         .then((d) => d?.connect())
         .catch((e) => {
@@ -27,7 +25,6 @@ export default ({ context }: { context?: string }) => {
         })
         .then((d: any) => {
           setConnection(d);
-          console.log(`${context} CONENCTION SET:`, d);
         });
     }
   }, [db, db.status]);
