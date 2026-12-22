@@ -34,7 +34,6 @@ export function configure(params) {
         {
           test: /\.tsx?$/,
           loader: "ts-loader",
-          // exclude: /node_modules/,
           options: params.tsLoaderOptions,
         },
         {
@@ -60,55 +59,6 @@ export function configure(params) {
           type: "asset/resource",
           generator: {
             filename: "static/wasm/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /\.(sql)$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/scripts/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /\.(json)$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/json/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /\.(csv|tbl)$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/csv/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /\.(parquet)$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/parquet/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /\.(png|jpe?g|gif|svg|ico)$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/img/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /site\.webmanifest$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/[name].[contenthash][ext]",
-          },
-        },
-        {
-          test: /browserconfig\.xml$/i,
-          type: "asset/resource",
-          generator: {
-            filename: "static/[name].[contenthash][ext]",
           },
         },
       ],
@@ -147,10 +97,6 @@ export function configure(params) {
             to: "./static/favicons",
           },
           { from: "./deepscatter-tiles", to: "./deepscatter-tiles" },
-          /*{
-            from: "../duckdb-wasm/docs",
-            to: "./docs",
-          }, */
         ],
       }),
     ],
