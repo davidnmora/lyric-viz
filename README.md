@@ -1,8 +1,10 @@
 # Visualizing Top 10 Billboard Hits from 1958-2022
 
-React App for visualizing, scrolly-telling, interacting with the lyric data.
+A scrollytelling scatter plot of lyrics. Each point is one lyric line of a Billboard Top 10 hit, positioned by sentence embedding. A 2023 prototype, not maintained.
 
-A 2023 prototype, not maintained: one point per lyric line of every Top 10 hit through 2022.
+The data is a frozen 2023 snapshot of prebuilt [deepscatter](https://github.com/nomic-ai/deepscatter) tiles in `deepscatter-tiles/*.feather`, exported from the archived `billboard-lyric-exploration` repo. Nothing regenerates them, and the app does not read from `foundational-billboard-hits-data`.
+
+Tile columns the app uses: `x`, `y`, `lyric_line`, `song`, `performer`, `generic_genre`, `chart_debut`, `chart_debut_date_normalized_0_to_1`, `genre_position_band`, `near_neighbors_count`, `gender`, `gpt3_song_is_love_or_sex_or_no`.
 
 ## Related repos
 
@@ -16,15 +18,11 @@ A 2023 prototype, not maintained: one point per lyric line of every Top 10 hit t
 | [love-song-labels](https://github.com/davidnmora/love-song-labels) | Archived (private). Old home of the labels; now `labels/`. |
 | [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | Archived (private). Source of this app's lyric lines, embeddings and labels. |
 
-Powered by the oh-so-powerful [deepscatter.js library](https://github.com/nomic-ai/deepscatter) in combination with DudckDB for fast text search.
+## Development
 
-### To spin up locally, run `yarn start`
+React + TypeScript + webpack. deepscatter is vendored, not installed: `src/src-from-lyric-viz/components/deepscatter/deepscatter-dist-for-ease-of-access-and-edit.js`. DuckDB-WASM provides the text search.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-### Deploy to Github pages: `yarn deploy`
-
-### DuckDB
-
-Uses https://github.com/duckdb/duckdb-wasm/tree/master/packages/duckdb-wasm-app as a starting point for the app
+- `yarn start`: dev server on http://localhost:9005
+- `yarn build:release`: production build into `build/`
+- `yarn build:debug`: development build into `build/debug/`
+- `yarn deploy`: publish `build/` to GitHub Pages (run `yarn build:release` first)
