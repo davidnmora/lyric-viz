@@ -2,11 +2,9 @@ export const CONTINUOUS_FIELD = "chart_debut_date_normalized_0_to_1";
 export const CATAGORICAL_FIELD = "generic_genre";
 export const TEXT_SEARCH_FIELD = "lyric_line";
 export const CATAGORICAL_ENCODING = "color";
-export const ANOTHER_CATAGORICAL_VAR_IN_ORDINAL_BANDS = "genre_position_band";
+export const GENRE_POSITION_BAND_FIELD = "genre_position_band";
 export const LYRIC_CLICHE_COUNT_INTEGER_FIELD = "near_neighbors_count";
-export const SONG_AVG_CLICHENESS_CONTINUOUS_FIELD = "num_before_song_avg";
 export const SONG_TYPE_FIELD = "gpt3_song_is_love_or_sex_or_no";
-export const ID_FIELD = "song_id";
 export const X_TEXT_EMBEDDING = "x";
 export const Y_TEXT_EMBEDDING = "y";
 
@@ -47,7 +45,6 @@ export const deepscatterInitialPrefs = {
 export type DataPoint = {
   x: Number;
   y: Number;
-  song_id: string; // may drop this, it's redundant
   lyric_line: string;
   song: string;
   performer: string;
@@ -55,11 +52,6 @@ export type DataPoint = {
   chart_debut: string; // I think? maybe it's been cast when the parquet file is read?
   gender: "m" | "f" | "x";
   gpt3_song_is_love_or_sex_or_no: "love" | "sex" | "no";
-  // cliche stuff
-  num_before: Number;
-  num_after: Number;
-  num_before_song_avg: Number;
-  num_after_song_avg: Number;
 };
 
 const GENDER_TO_NUM_CONVERSION = {

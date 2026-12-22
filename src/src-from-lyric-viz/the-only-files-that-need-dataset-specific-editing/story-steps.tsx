@@ -3,13 +3,11 @@ import {
   StoryStep,
 } from "../scrollytelling/scrollytelling-utils";
 import {
-  ANOTHER_CATAGORICAL_VAR_IN_ORDINAL_BANDS,
+  GENRE_POSITION_BAND_FIELD,
   LYRIC_CLICHE_COUNT_INTEGER_FIELD,
   CONTINUOUS_FIELD,
-  ID_FIELD,
   X_TEXT_EMBEDDING,
   Y_TEXT_EMBEDDING,
-  SONG_AVG_CLICHENESS_CONTINUOUS_FIELD,
   SONG_TYPE_FIELD,
 } from "./data-specefic-metadata";
 
@@ -37,15 +35,9 @@ const colorEncodings = {
     // domain: [0, 1], // lie about lowerbound so colors fall in a easier to see range
     range: "set1", // for context, this is a D3 color set
   },
-  songCliche: {
-    field: SONG_AVG_CLICHENESS_CONTINUOUS_FIELD,
-    domain: [-4, 11], // lie about lowerbound so colors fall in a easier to see range
-    range: "blues", // for context, this is a D3 color set
-  },
 };
 
 const prefsUpdates = {
-  noFilters: { encoding: { filter: {}, filter2: {}, jitter_radius: {} } },
   gender: { encoding: { color: colorEncodings.gender } },
   loveSongLabel: { encoding: { color: colorEncodings.loveSongLabel } },
   xyEncodingNoFilters: {
@@ -67,19 +59,10 @@ const prefsUpdates = {
       jitter_radius: null,
     },
   },
-  // JUST FOR REFERENCE PURPOSES:
-  justOneJiraIssue: {
-    encoding: {
-      filter: {
-        field: ID_FIELD,
-        lambda: `${ID_FIELD} => ${ID_FIELD} === "${"MDS-7"}"`,
-      },
-    },
-  },
   timeOnTheXAndGenreBinOnY: {
     encoding: {
       y: {
-        field: ANOTHER_CATAGORICAL_VAR_IN_ORDINAL_BANDS,
+        field: GENRE_POSITION_BAND_FIELD,
       },
       x: {
         field: CONTINUOUS_FIELD,
@@ -91,41 +74,6 @@ const prefsUpdates = {
       jitter_speed: {
         constant: 0,
       },
-    },
-  },
-  lyicClicheOverTime: {
-    encoding: {
-      y: {
-        field: LYRIC_CLICHE_COUNT_INTEGER_FIELD,
-        domain: [0, 14],
-        range: [0, 100],
-      },
-      x: {
-        field: CONTINUOUS_FIELD,
-      },
-      color: colorEncodings.lyricCliche,
-      jitter_radius: {
-        constant: 0.01,
-        method: "uniform",
-      },
-      jitter_speed: {
-        constant: 0,
-      },
-    },
-  },
-  songClicheOverTime: {
-    encoding: {
-      y: {
-        field: SONG_AVG_CLICHENESS_CONTINUOUS_FIELD,
-        domain: [0, 14],
-        range: [0, 100],
-      },
-      x: {
-        field: CONTINUOUS_FIELD,
-      },
-      color: colorEncodings.songCliche,
-      jitter_radius: {},
-      jitter_speed: {},
     },
   },
 };
@@ -159,16 +107,6 @@ const labeledSteps: { [key: string]: Omit<StoryStep, "index"> } = {
       "Color each lyric how based on how many near neighbors it has in its higher higher dimensional embedding. A rough measure of 'cliche-ness.'",
     zoomTo: mapLocations.overview,
     prefsUpdate: prefsUpdates.xyWithClicheColorEncoded,
-  },
-  lyicClicheOverTime: {
-    content: "Now let's see how cliche individual lyrics havae been over time",
-    // zoomTo: mapLocations.overview,
-    prefsUpdate: prefsUpdates.lyicClicheOverTime,
-  },
-  songClicheOverTime: {
-    content: "Now let's just look at the song level",
-    // zoomTo: mapLocations.overview,
-    prefsUpdate: prefsUpdates.songClicheOverTime,
   },
   timeOnTheXAndGenreBinOnY: {
     content: "Here the the X-axis is time, genre is on the Y.",
