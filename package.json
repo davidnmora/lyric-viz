@@ -12,7 +12,7 @@
     "deploy": "gh-pages -d build"
   },
   "engines": {
-    "node": ">=14.13"
+    "node": "^26.0.0"
   },
   "dependencies": {
     "@atlaskit/select": "^16.1.5",
