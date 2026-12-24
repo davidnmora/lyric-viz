@@ -1,5 +1,7 @@
 # Visualizing Top 10 Billboard Hits from 1958-2022
 
+**Replaced by [Pop Music Lyric Map](https://github.com/davidnmora/pop-music-lyric-map) ([live site](https://davidnmora.github.io/pop-music-lyric-map/)).** This 2023 prototype is archived; its [old site](https://davidnmora.github.io/lyric-viz/) still opens.
+
 A scrollytelling scatter plot of lyrics. Each point is one lyric line of a Billboard Top 10 hit, positioned by sentence embedding. A 2023 prototype, not maintained.
 
 The data is a frozen 2023 snapshot of prebuilt [deepscatter](https://github.com/nomic-ai/deepscatter) tiles in `deepscatter-tiles/*.feather`, exported from the archived `billboard-lyric-exploration` repo. Nothing regenerates them, and the app does not read from `foundational-billboard-hits-data`.
